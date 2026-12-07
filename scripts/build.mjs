@@ -34,6 +34,12 @@ const site = {
       dir: "tool",
       href: "/blog/tool/",
       description: "工具使用、开发环境与效率相关的实践记录。"
+    },
+    {
+      name: "成长",
+      dir: "成长",
+      href: "/blog/成长/",
+      description: "求职、挫折与自我认知的记录。写给未来的自己。"
     }
   ]
 };
