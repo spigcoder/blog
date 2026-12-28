@@ -53,8 +53,6 @@ Broker 追加消息
 
 查索引时，二分查找会在不同位置之间跳转，映射后可以直接按位置读取索引项。写消息时，沿着文件末尾往后追加就很自然。这两种方式都能利用页缓存。
 
-对照源码可以看到，[FileRecords.append](https://github.com/apache/kafka/blob/4.1.0/clients/src/main/java/org/apache/kafka/common/record/FileRecords.java#L176-L184) 通过 [MemoryRecords.writeFullyTo](https://github.com/apache/kafka/blob/4.1.0/clients/src/main/java/org/apache/kafka/common/record/MemoryRecords.java#L76-L83) 写入文件，而 [AbstractIndex](https://github.com/apache/kafka/blob/4.1.0/storage/src/main/java/org/apache/kafka/storage/internals/log/AbstractIndex.java#L432-L445) 用 `FileChannel.map()` 建立映射。
-
 ### 写进了页缓存，机器突然断电怎么办？
 
 普通的 `write()` 成功返回时，数据可能还在页缓存里。要等待文件的改动同步到存储设备，应用可以调用 `fsync()`。如果每写一条消息都等一次刷盘，后面的消息就要跟着等，操作系统合并写入的机会也少了。
